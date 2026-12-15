@@ -1,4 +1,4 @@
-﻿namespace Task2_3
+namespace Task2_3
 {
     public enum PointPosition
     {
@@ -11,13 +11,13 @@
         /// точка снаружи треугольника
         Outside = 3,
 
-        /// треугольник вырожден (вершины на одной прямой)
+        /// не является треугольником (вершины на одной прямой)
         Degenerate = 4
     }
 
     class Program
     {
-        /// безопасно читает вещественное число через TryParse
+        /// безопасно читает число через TryParse
         static double ReadDouble(string prompt)
         {
             while (true)
@@ -27,13 +27,13 @@
 
                 if (!double.TryParse(input, out double value))
                 {
-                    Console.WriteLine("Ошибка: введите корректное число.");
+                    Console.WriteLine("Введите корректное число.");
                     continue;
                 }
 
                 if (double.IsNaN(value) || double.IsInfinity(value))
                 {
-                    Console.WriteLine("Ошибка: число вне допустимого диапазона.");
+                    Console.WriteLine("Число вне допустимого диапазона.");
                     continue;
                 }
 
@@ -56,17 +56,17 @@
             double xC, double yC,
             double xM, double yM)
         {
-            /// 1. проверка вырожденности треугольника
+            // 1. проверка вырожденности треугольника
             double area2 = Cross(xA, yA, xB, yB, xC, yC);
             if (Math.Abs(area2) < 1e-12)
                 return PointPosition.Degenerate;
 
-            /// 2. косые произведения для трёх сторон
+            // 2. косые произведения для трёх сторон
             double d1 = Cross(xA, yA, xB, yB, xM, yM);
             double d2 = Cross(xB, yB, xC, yC, xM, yM);
             double d3 = Cross(xC, yC, xA, yA, xM, yM);
 
-            /// 3. проверка границы (с допуском на погрешность)
+            // 3. проверка границы (с погрешностью)
             const double eps = 1e-9;
             bool onBorder =
                 (Math.Abs(d1) < eps && d2 * d3 > 0) ||
@@ -76,7 +76,7 @@
             if (onBorder)
                 return PointPosition.OnBorder;
 
-            /// 4. проверка строгого внутреннего положения
+            // 4. проверка строгого внутреннего положения
             bool allPositive = d1 > eps && d2 > eps && d3 > eps;
             bool allNegative = d1 < -eps && d2 < -eps && d3 < -eps;
 
@@ -86,7 +86,7 @@
             return PointPosition.Outside;
         }
 
-        /// аыводит результат проверки
+        /// выводит результат проверки
         static void PrintResult(PointPosition pos)
         {
             switch (pos)
@@ -101,7 +101,7 @@
                     Console.WriteLine("Точка M лежит СНАРУЖИ треугольника.");
                     break;
                 case PointPosition.Degenerate:
-                    Console.WriteLine("Вершины лежат на одной прямой.");
+                    Console.WriteLine("Не является треугольником (вершины лежат на одной прямой).");
                     break;
             }
         }
