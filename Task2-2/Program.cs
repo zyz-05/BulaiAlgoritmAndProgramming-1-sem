@@ -1,7 +1,10 @@
-﻿namespace Task2_2
+namespace Task2_2
 {
     class Program
     {
+        /// запрашивает вещественное число с проверкой через TryParse
+        /// "prompt" nекст приглашения
+        /// введённое число
         static double ReadDouble(string prompt)
         {
             while (true)
@@ -11,7 +14,7 @@
 
                 if (!double.TryParse(input, out double value))
                 {
-                    Console.WriteLine("Ошибка: введите корректное число.");
+                    Console.WriteLine("Введите корректное число.");
                     continue;
                 }
 
@@ -35,13 +38,14 @@
             if (a + b > c && a + c > b && b + c > a)
                 return 1;
 
-            // сумма двух сторон равна третьей
+            // граничный случай: сумма двух сторон равна третьей
             if (a + b == c || a + c == b || b + c == a)
                 return 2;
 
             return 0;
         }
 
+        /// выводит результат проверки в зависимости от кода
         static void PrintResult(int code)
         {
             switch (code)
@@ -53,7 +57,7 @@
                     Console.WriteLine("Числа МОГУТ быть сторонами треугольника.");
                     break;
                 case 2:
-                    Console.WriteLine("Сумма двух сторон равна третьей — треугольник с нулевой площадью.");
+                    Console.WriteLine("Вырожденный случай: сумма двух сторон равна третьей — треугольник с нулевой площадью.");
                     break;
                 case 3:
                     Console.WriteLine("Длины сторон должны быть положительными (ОДЗ).");
