@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../Task2-2/Task2-2.csproj" Id="be8040cc-b803-452f-a07b-50f1fcd293e3" />
+  <Project Path="../Task2-3/Task2-3.csproj" Id="0395eb5c-8d28-44f8-92ec-25e3f137cc94" />
   <Project Path="Task2-1/Task2-1.csproj" />
 </Solution>
