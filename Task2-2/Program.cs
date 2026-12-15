@@ -1,4 +1,4 @@
-﻿namespace Task2_2
+namespace Task2_2
 {
     class Program
     {
