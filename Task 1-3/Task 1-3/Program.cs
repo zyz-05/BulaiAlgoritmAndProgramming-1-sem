@@ -16,6 +16,7 @@ namespace Task_1_3
             }
         }
 
+
         static void Main(string[] args)
         {
             Console.WriteLine("=== Изменение температуры при остывании ===");
