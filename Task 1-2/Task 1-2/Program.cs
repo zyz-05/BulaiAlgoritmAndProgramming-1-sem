@@ -14,8 +14,6 @@
                 return value;
             }
         }
-
-
         static void Main(string[] args)
         {
             // Оглавление
