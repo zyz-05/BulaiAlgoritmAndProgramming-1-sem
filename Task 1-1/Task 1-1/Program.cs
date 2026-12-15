@@ -22,7 +22,6 @@ namespace Task_1_1
             Console.WriteLine($"x = {x}; y = {y}");
          }
 
-
         /// <summary >
         /// Получает число.
         /// </summary >
