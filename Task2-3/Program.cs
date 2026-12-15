@@ -1,4 +1,4 @@
-﻿namespace Task2_3
+namespace Task2_3
 {
     public enum PointPosition
     {
